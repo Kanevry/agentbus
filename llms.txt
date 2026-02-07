@@ -1,0 +1,44 @@
+# AgentBus
+
+> The open-source event bus for AI agents. Webhooks in. Agent actions out.
+
+## What it does
+
+AgentBus is a lightweight, self-hosted event bus that connects webhooks to AI agents. It receives events from any source (GitHub, Stripe, Sentry, custom webhooks), routes them to the right agent using glob pattern matching, and dispatches actions via configurable adapters.
+
+## Quick Start
+
+Install:
+npm install agentbus
+
+Create a handler:
+import { AgentBus } from 'agentbus';
+
+const bus = new AgentBus({
+  handlers: [{
+    name: 'issue-handler',
+    pattern: 'github:issues.*',
+    handle: async (ctx) => {
+      console.log('New issue:', ctx.event.payload.title);
+      return { success: true };
+    },
+  }],
+});
+
+await bus.emit({
+  source: 'github',
+  type: 'issues.opened',
+  payload: { title: 'Bug report' },
+});
+
+## Packages
+
+- agentbus: Core event bus library (MIT)
+- create-agentbus: CLI scaffolding tool (MIT)
+- @agentbus/pro: A2A Protocol, MCP Server, content routing, DLQ dashboard (Commercial)
+
+## Links
+
+- GitHub: https://github.com/agentbus/agentbus
+- Docs: https://agentbus.dev
+- npm: https://www.npmjs.com/package/agentbus

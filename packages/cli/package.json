@@ -1,0 +1,36 @@
+{
+	"name": "create-agentbus",
+	"version": "0.1.0",
+	"description": "CLI scaffolding tool for AgentBus projects",
+	"bin": {
+		"create-agentbus": "./dist/index.js"
+	},
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"build": "tsup",
+		"dev": "tsup --watch",
+		"lint": "biome check src/",
+		"format": "biome format --write src/",
+		"typecheck": "tsc --noEmit"
+	},
+	"keywords": [
+		"agentbus",
+		"cli",
+		"scaffolding",
+		"ai-agents"
+	],
+	"author": "AgentBus Contributors",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/agentbus/agentbus",
+		"directory": "packages/cli"
+	},
+	"devDependencies": {
+		"@types/node": "^25.2.1",
+		"tsup": "^8.0.0",
+		"typescript": "^5.7.0"
+	}
+}

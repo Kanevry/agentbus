@@ -1,0 +1,49 @@
+{
+	"name": "@agentbus/pro",
+	"version": "0.1.0",
+	"description": "AgentBus Pro - A2A Protocol, MCP Server, content routing, DLQ dashboard",
+	"main": "./dist/index.js",
+	"module": "./dist/index.mjs",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.mjs",
+			"require": "./dist/index.js"
+		}
+	},
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"build": "tsup",
+		"dev": "tsup --watch",
+		"lint": "biome check src/",
+		"format": "biome format --write src/",
+		"test": "vitest run --passWithNoTests",
+		"typecheck": "tsc --noEmit"
+	},
+	"keywords": [
+		"agentbus",
+		"pro",
+		"a2a",
+		"mcp",
+		"dlq"
+	],
+	"author": "AgentBus Contributors",
+	"license": "Commercial",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/agentbus/agentbus",
+		"directory": "packages/pro"
+	},
+	"peerDependencies": {
+		"agentbus": "workspace:*"
+	},
+	"devDependencies": {
+		"agentbus": "workspace:*",
+		"typescript": "^5.7.0",
+		"tsup": "^8.0.0",
+		"vitest": "^3.0.0"
+	}
+}

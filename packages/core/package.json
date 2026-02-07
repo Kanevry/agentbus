@@ -1,0 +1,63 @@
+{
+	"name": "agentbus",
+	"version": "0.1.0",
+	"description": "The open-source event bus for AI agents. Webhooks in. Agent actions out.",
+	"main": "./dist/index.js",
+	"module": "./dist/index.mjs",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.mjs",
+			"require": "./dist/index.js"
+		},
+		"./queue/memory": {
+			"types": "./dist/queue/memory.d.ts",
+			"import": "./dist/queue/memory.mjs",
+			"require": "./dist/queue/memory.js"
+		},
+		"./store/sqlite": {
+			"types": "./dist/store/sqlite.d.ts",
+			"import": "./dist/store/sqlite.mjs",
+			"require": "./dist/store/sqlite.js"
+		}
+	},
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"build": "tsup",
+		"dev": "tsup --watch",
+		"lint": "biome check src/",
+		"format": "biome format --write src/",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"typecheck": "tsc --noEmit"
+	},
+	"keywords": [
+		"ai-agents",
+		"event-bus",
+		"webhooks",
+		"agent-orchestration",
+		"crewai",
+		"langgraph",
+		"typescript",
+		"a2a-protocol",
+		"mcp"
+	],
+	"author": "AgentBus Contributors",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/agentbus/agentbus",
+		"directory": "packages/core"
+	},
+	"homepage": "https://agentbus.dev",
+	"bugs": "https://github.com/agentbus/agentbus/issues",
+	"devDependencies": {
+		"@types/node": "^25.2.1",
+		"tsup": "^8.0.0",
+		"typescript": "^5.7.0",
+		"vitest": "^3.0.0"
+	}
+}
