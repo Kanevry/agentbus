@@ -1,3 +1,4 @@
+import type { MetricsCollector } from "./metrics";
 import { Router } from "./router";
 import type { AgentBusConfig, Event, EventHandler, HandlerContext, HandlerResult } from "./types";
 
@@ -5,9 +6,11 @@ export class AgentBus {
 	private handlers = new Map<string, EventHandler>();
 	private router: Router;
 	private config: AgentBusConfig;
+	private metrics?: MetricsCollector;
 
 	constructor(config: AgentBusConfig = {}) {
 		this.config = config;
+		this.metrics = config.metrics;
 		this.router = new Router(config.routes ?? []);
 
 		for (const handler of config.handlers ?? []) {
@@ -26,6 +29,12 @@ export class AgentBus {
 			id: crypto.randomUUID(),
 			timestamp: new Date(),
 		};
+
+		// Record event metric
+		this.metrics?.increment("agentbus_events_total", {
+			type: fullEvent.type,
+			source: fullEvent.source,
+		});
 
 		// Store event if store adapter is configured
 		if (this.config.store) {
@@ -59,9 +68,31 @@ export class AgentBus {
 			},
 		};
 
+		const startTime = Date.now();
 		try {
-			return await handler.handle(ctx);
+			const result = await handler.handle(ctx);
+			const duration = (Date.now() - startTime) / 1000;
+
+			this.metrics?.increment("agentbus_events_processed_total", {
+				handler: handler.name,
+				status: result.success ? "success" : "failure",
+			});
+			this.metrics?.observe("agentbus_handler_duration_seconds", duration, {
+				handler: handler.name,
+			});
+
+			return result;
 		} catch (error) {
+			const duration = (Date.now() - startTime) / 1000;
+
+			this.metrics?.increment("agentbus_events_processed_total", {
+				handler: handler.name,
+				status: "failure",
+			});
+			this.metrics?.observe("agentbus_handler_duration_seconds", duration, {
+				handler: handler.name,
+			});
+
 			const message = error instanceof Error ? error.message : "Unknown error";
 			return { success: false, error: message, retryable: true };
 		}
@@ -77,5 +108,9 @@ export class AgentBus {
 
 	getRouter(): Router {
 		return this.router;
+	}
+
+	getMetrics(): MetricsCollector | undefined {
+		return this.metrics;
 	}
 }

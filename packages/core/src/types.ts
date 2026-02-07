@@ -72,4 +72,5 @@ export interface AgentBusConfig {
 	store?: EventStoreAdapter;
 	routes?: Route[];
 	port?: number;
+	metrics?: import("./metrics").MetricsCollector;
 }

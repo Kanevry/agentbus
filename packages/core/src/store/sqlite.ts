@@ -21,10 +21,12 @@ export class SqliteEventStore implements EventStoreAdapter {
 			results = results.filter((e) => e.type === filter.type);
 		}
 		if (filter.after) {
-			results = results.filter((e) => e.timestamp > filter.after!);
+			const after = filter.after;
+			results = results.filter((e) => e.timestamp > after);
 		}
 		if (filter.before) {
-			results = results.filter((e) => e.timestamp < filter.before!);
+			const before = filter.before;
+			results = results.filter((e) => e.timestamp < before);
 		}
 
 		results.sort((a, b) => b.timestamp.getTime() - a.timestamp.getTime());
