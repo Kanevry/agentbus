@@ -11,10 +11,20 @@
 			"import": "./dist/index.mjs",
 			"require": "./dist/index.js"
 		},
+		"./queue/bullmq": {
+			"types": "./dist/queue/bullmq.d.ts",
+			"import": "./dist/queue/bullmq.mjs",
+			"require": "./dist/queue/bullmq.js"
+		},
 		"./queue/memory": {
 			"types": "./dist/queue/memory.d.ts",
 			"import": "./dist/queue/memory.mjs",
 			"require": "./dist/queue/memory.js"
+		},
+		"./store/postgresql": {
+			"types": "./dist/store/postgresql.d.ts",
+			"import": "./dist/store/postgresql.mjs",
+			"require": "./dist/store/postgresql.js"
 		},
 		"./store/sqlite": {
 			"types": "./dist/store/sqlite.d.ts",
@@ -54,8 +64,23 @@
 	},
 	"homepage": "https://agentbus.dev",
 	"bugs": "https://github.com/agentbus/agentbus/issues",
+	"peerDependencies": {
+		"bullmq": "^5.0.0",
+		"pg": "^8.0.0"
+	},
+	"peerDependenciesMeta": {
+		"bullmq": {
+			"optional": true
+		},
+		"pg": {
+			"optional": true
+		}
+	},
 	"devDependencies": {
 		"@types/node": "^25.2.1",
+		"@types/pg": "^8.16.0",
+		"bullmq": "^5.67.3",
+		"pg": "^8.18.0",
 		"tsup": "^8.0.0",
 		"typescript": "^5.7.0",
 		"vitest": "^3.0.0"

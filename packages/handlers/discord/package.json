@@ -1,0 +1,50 @@
+{
+	"name": "@agentbus/handler-discord",
+	"version": "0.1.0",
+	"description": "Discord notification handler for AgentBus",
+	"main": "./dist/index.js",
+	"module": "./dist/index.mjs",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.mjs",
+			"require": "./dist/index.js"
+		}
+	},
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"build": "tsup",
+		"dev": "tsup --watch",
+		"lint": "biome check src/",
+		"format": "biome format --write src/",
+		"test": "vitest run",
+		"typecheck": "tsc --noEmit"
+	},
+	"keywords": [
+		"agentbus",
+		"discord",
+		"webhook",
+		"handler",
+		"notifications"
+	],
+	"author": "AgentBus Contributors",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/agentbus/agentbus",
+		"directory": "packages/handlers/discord"
+	},
+	"peerDependencies": {
+		"agentbus": "workspace:*"
+	},
+	"devDependencies": {
+		"@types/node": "^25.2.1",
+		"agentbus": "workspace:*",
+		"tsup": "^8.0.0",
+		"typescript": "^5.7.0",
+		"vitest": "^3.0.0"
+	}
+}

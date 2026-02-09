@@ -11,8 +11,9 @@ export { loadConfig, parseYaml, resolveConfig } from "./config";
 
 // Metrics
 export { MetricsCollector } from "./metrics";
-
+export type { BullMQQueueConfig } from "./queue/bullmq";
 // Queue & Store
+export { BullMQQueue } from "./queue/bullmq";
 export { MemoryQueue } from "./queue/memory";
 
 // Router
@@ -21,8 +22,9 @@ export { Router } from "./router";
 // Server
 export type { ServerConfig } from "./server";
 export { AgentBusServer } from "./server";
-
+export type { PostgreSQLStoreConfig } from "./store/postgresql";
 // Store
+export { PostgreSQLEventStore } from "./store/postgresql";
 export { SqliteEventStore } from "./store/sqlite";
 
 // Types
