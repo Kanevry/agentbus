@@ -1,0 +1,11 @@
+{
+	"name": "@agentbus/example-custom-handler",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"start": "node index.mjs"
+	},
+	"dependencies": {
+		"agentbus": "workspace:*"
+	}
+}

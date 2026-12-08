@@ -1,0 +1,3 @@
+# Install as /etc/cron.d/agentbus-watchdog after setting real paths and values.
+# The cron user must be allowed to query/restart the configured service.
+*/5 * * * * root AGENTBUS_HEALTH_URL=http://127.0.0.1:3000/api/health SYSTEMD_UNIT=agentbus.service /path/to/agentbus/scripts/watchdog.sh >> /var/log/agentbus-watchdog.log 2>&1
