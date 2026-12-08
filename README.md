@@ -99,6 +99,20 @@ AgentBus works with any AI agent framework:
 
 Visit [agentbus.dev](https://agentbus.dev) for full documentation.
 
+- [OpenClaw integration](docs/openclaw-integration.md)
+- [Self-healing scripts](docs/self-healing.md)
+- [Runnable examples](examples/)
+
+## Claude Code
+
+Generate a starter project guide, command skills, and memory templates with:
+
+```bash
+npx create-agentbus --claude
+```
+
+See the [CLI guide](packages/cli/README.md) for generated files and overwrite behavior.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup and guidelines.

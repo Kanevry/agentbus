@@ -39,6 +39,30 @@ importers:
         specifier: ^3.2.4
         version: 3.2.4(@types/node@25.2.1)(jiti@2.6.1)(yaml@2.8.2)
 
+  examples/custom-handler:
+    dependencies:
+      agentbus:
+        specifier: workspace:*
+        version: link:../../packages/core
+
+  examples/full-setup:
+    dependencies:
+      agentbus:
+        specifier: workspace:*
+        version: link:../../packages/core
+
+  examples/github-webhook:
+    dependencies:
+      agentbus:
+        specifier: workspace:*
+        version: link:../../packages/core
+
+  examples/quickstart:
+    dependencies:
+      agentbus:
+        specifier: workspace:*
+        version: link:../../packages/core
+
   packages/cli:
     devDependencies:
       '@types/node':

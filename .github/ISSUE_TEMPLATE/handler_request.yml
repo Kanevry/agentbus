@@ -1,0 +1,42 @@
+name: Handler request
+description: Request an AgentBus integration for a webhook or service
+title: "[handler] "
+labels: ["type:feature"]
+body:
+  - type: input
+    id: service
+    attributes:
+      label: Service or webhook
+      description: Which service should this handler integrate with?
+      placeholder: e.g. GitLab, Linear, or a custom webhook
+    validations:
+      required: true
+  - type: textarea
+    id: events
+    attributes:
+      label: Events to support
+      description: List provider events and the AgentBus event names you expect.
+      placeholder: "provider.event -> service:provider.event"
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Authentication and verification
+      description: Describe signature verification, authentication, and relevant provider documentation.
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Use case
+      description: What should an AgentBus handler enable?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Could a custom handler or existing integration solve this today?
+    validations:
+      required: false

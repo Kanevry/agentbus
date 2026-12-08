@@ -1,0 +1,24 @@
+services:
+  agentbus:
+    build:
+      context: ../..
+      dockerfile: examples/full-setup/Dockerfile
+    environment:
+      PORT: "3000"
+      AGENT_PORT: "3001"
+      AGENT_URL: "${AGENT_URL:-}"
+      DISCORD_WEBHOOK_URL: "${DISCORD_WEBHOOK_URL:-}"
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v3.2.1
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+    depends_on:
+      - agentbus
